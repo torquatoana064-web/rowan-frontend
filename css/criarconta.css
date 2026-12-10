@@ -1,0 +1,17 @@
+/* =====================================================
+   CSS DA PÁGINA: ENTRAR / CRIAR CONTA
+   ===================================================== */
+
+.login { max-width: 420px; margin: 0 auto; }
+
+.link-escuro {
+  background: none;
+  border: none;
+  color: var(--vermelho);
+  font: inherit;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* Campo com erro de validação (colocado pelo JavaScript) */
+.campo-erro { border: 2px solid #b42318 !important; }

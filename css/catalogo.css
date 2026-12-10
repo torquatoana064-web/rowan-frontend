@@ -1,0 +1,58 @@
+/* =====================================================
+   CSS DA PÁGINA: CATÁLOGO
+   ===================================================== */
+
+/* Telas internas: só a que tem a classe "ativa" aparece */
+.pagina { display: none; }
+.pagina.ativa { display: block; }
+
+.barra { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.barra input { flex: 1; min-width: 200px; width: auto; }
+.barra select { width: auto; }
+
+.resultado-busca { margin: 8px 0 16px; }
+
+/* ===== Cartões de livro (grade) ===== */
+.capa {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  color: white;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: bold;
+  border-bottom: 4px solid var(--amarelo);
+  cursor: pointer;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.cartao {
+  background: var(--caixa);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  border-color: var(--vermelho);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.cartao-corpo { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+
+@media (max-width: 760px) {
+  .grade { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .capa { height: 110px; }
+}

@@ -1,0 +1,10 @@
+/* =====================================================
+   CSS DA PÁGINA: CARRINHO
+   ===================================================== */
+
+.quantidade-carrinho {
+  width: 64px;
+  display: inline-block;
+  margin-right: 8px;
+  text-align: center;
+}

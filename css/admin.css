@@ -1,0 +1,24 @@
+/* =====================================================
+   CSS DA PÁGINA: PAINEL DO ADMINISTRADOR
+   ===================================================== */
+
+.admin-abas {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.painel-admin { display: none; }
+.painel-admin.ativo { display: block; }
+
+.filtros-admin {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .filtros-admin { grid-template-columns: 1fr; }
+}

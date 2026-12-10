@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do Administrador</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../css/geral.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <nav>
+    <a href="catalogo.html" class="logo" style="text-decoration: none;">
+      <img src="../assets/images/logo_branco.png" alt="Rowan" style="height: 40px; width: auto; max-height: 40px; object-fit: contain; vertical-align: middle;">
+    </a>
+    <a href="catalogo.html" class="link">Livros</a>
+    <a href="estantes.html" class="link">Estantes</a>
+    <a href="sebo.html" class="link">Sebo</a>
+    <a href="clubes.html" class="link">Clubes</a>
+    <a href="carrinho.html" class="link">Carrinho (<span id="qtd-carrinho">0</span>)</a>
+    <a href="criarconta.html" class="link" id="botao-entrar">Entrar</a>
+    <a href="admin.html" class="link" id="botao-conta" hidden>Painel Admin</a>
+    
+    <button class="link" id="botao-sair" onclick="sair()" hidden>Sair</button>
+    <button class="tema" id="botao-tema" onclick="trocarTema()">☾ Modo escuro</button>
+  </nav>
+
+  <main>
+    <section id="pagina-admin-completa">
+      <div class="faixa">
+        <h1>Conselho Administrativo</h1>
+        <p id="admin-boas-vindas">Controle total sobre o acervo, usuários, clubes, sebo, avaliações e pedidos.</p>
+      </div>
+
+      <!-- Resumo Rápido -->
+      <div class="duas" id="admin-resumo" style="margin-bottom: 20px;"></div>
+
+      <!-- Abas do Painel Administrativo -->
+      <div class="admin-abas" role="tablist" aria-label="Seções do painel administrativo">
+        <button type="button" class="botao" onclick="mostrarAbaAdmin('livros')">Livros</button>
+        <button type="button" class="botao vazio" onclick="mostrarAbaAdmin('usuarios')">Usuários</button>
+        <button type="button" class="botao vazio" onclick="mostrarAbaAdmin('clubes')">Clubes</button>
+        <button type="button" class="botao vazio" onclick="mostrarAbaAdmin('sebo')">Sebo</button>
+        <button type="button" class="botao vazio" onclick="mostrarAbaAdmin('avaliacoes')">Avaliações</button>
+        <button type="button" class="botao vazio" onclick="mostrarAbaAdmin('pedidos')">Pedidos</button>
+      </div>
+
+      <!-- 1. ADICIONAR E GERENCIAR LIVROS -->
+      <div class="caixa" id="aba-livros">
+        <h3>Adicionar Novo Livro ao Catálogo</h3>
+        <form onsubmit="adicionarLivroAdmin(event)">
+          <div class="duas">
+            <div>
+              <label>Título</label>
+              <input id="livro-titulo" required>
+            </div>
+            <div>
+              <label>Autor</label>
+              <input id="livro-autor" required>
+            </div>
+          </div>
+          <div class="duas">
+            <div>
+              <label>Preço (R$)</label>
+              <input id="livro-preco" type="number" step="0.01" min="0" required>
+            </div>
+            <div>
+              <label>Categoria</label>
+              <input id="livro-categoria" required>
+            </div>
+            <div>
+              <label>Páginas</label>
+              <input id="livro-paginas" type="number" min="1" required>
+            </div>
+          </div>
+          <label>Sinopse</label>
+          <textarea id="livro-sinopse" rows="2"></textarea>
+          <button class="botao" type="submit">Adicionar ao Catálogo</button>
+        </form>
+
+        <div id="admin-livros"></div>
+      </div>
+
+      <!-- 2. GERENCIAR USUÁRIOS -->
+      <div class="caixa oculto" id="aba-usuarios">
+        <h3>Usuários Cadastrados</h3>
+        <div id="admin-usuarios"></div>
+      </div>
+
+      <!-- 3. GERENCIAR CLUBES -->
+      <div class="caixa oculto" id="aba-clubes">
+        <h3>Clubes de Leitura</h3>
+        <div id="admin-clubes"></div>
+      </div>
+
+      <!-- 4. GERENCIAR SEBO E EMPRÉSTIMOS -->
+      <div class="caixa oculto" id="aba-sebo">
+        <h3>Anúncios do Sebo e Empréstimos</h3>
+        <div id="admin-sebo"></div>
+      </div>
+
+      <!-- 5. MODERAR AVALIAÇÕES -->
+      <div class="caixa oculto" id="aba-avaliacoes">
+        <h3>Avaliações e Resenhas dos Leitores</h3>
+        <div id="admin-avaliacoes"></div>
+      </div>
+
+      <!-- 6. HISTÓRICO GERAL DE PEDIDOS -->
+      <div class="caixa oculto" id="aba-pedidos">
+        <h3>Todos os Pedidos Realizados</h3>
+        <div id="admin-pedidos"></div>
+      </div>
+
+      <!-- 7. ZONA DE CONTROLE DO SISTEMA -->
+      <div class="caixa" style="border-color: var(--vermelho);">
+        <h3>Manutenção do Sistema</h3>
+        <p class="suave">Restaura o banco de dados local para os livros e clubes originais (apaga cadastros e pedidos de teste).</p>
+        <button class="botao perigo" onclick="resetarSistema()">Restaurar Dados de Fábrica</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/geral.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

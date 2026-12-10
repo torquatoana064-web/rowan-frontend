@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../css/geral.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+    <title>Catálogo</title>
+</head>
+<body>
+
+<nav>
+    <a href="catalogo.html" class="logo" style="text-decoration: none;">
+        <img src="../assets/images/logo_branco.png" alt="Rowan" style="height: 40px; width: auto; max-height: 40px; object-fit: contain; vertical-align: middle;">
+    </a>
+    <button class="link" onclick="mostrarPagina('catalogo')">Livros</button>
+    <a href="estantes.html" class="link">Estantes</a>
+    <a href="sebo.html" class="link">Sebo</a>
+    <a href="clubes.html" class="link">Clubes</a>
+    <a href="carrinho.html" class="link">Carrinho (<span id="qtd-carrinho">0</span>)</a>
+    <a href="criarconta.html" class="link" id="botao-entrar">Entrar</a>
+    <a href="painel.html" class="link" id="botao-conta" hidden>Minha conta</a>
+    
+    
+    <button class="link" id="botao-sair" onclick="sair()" hidden>Sair</button>
+    <button class="tema" id="botao-tema" onclick="trocarTema()">☾ Modo escuro</button>
+  </nav>
+
+  <main>
+    <!-- TELA DO CATÁLOGO -->
+    <section id="pagina-catalogo" class="pagina ativa">
+      <div class="faixa">
+        <h1>Livros dignos de um reino</h1>
+        <p>Compre, organize suas estantes, avalie o que leu e participe de clubes de leitura.</p>
+      </div>
+      <div class="barra">
+        <input id="busca" type="search" aria-label="Buscar por título ou autor" placeholder="Buscar por título ou autor" oninput="desenharCatalogo()">
+        <select id="filtro-categoria" aria-label="Filtrar por categoria" onchange="desenharCatalogo()"></select>
+        <select id="ordenacao-catalogo" aria-label="Ordenar catálogo" onchange="desenharCatalogo()">
+          <option value="padrao">Ordem padrão</option>
+          <option value="titulo">Título A–Z</option>
+          <option value="preco-menor">Menor preço</option>
+          <option value="preco-maior">Maior preço</option>
+          <option value="avaliacao">Melhor avaliados</option>
+        </select>
+      </div>
+      <p id="resultado-busca" class="suave resultado-busca" role="status"></p>
+      <div id="lista-livros" class="grade"></div>
+    </section>
+
+    <!-- TELA DE DETALHES DO LIVRO -->
+    <section id="pagina-detalhe" class="pagina">
+      <button class="botao pequeno" type="button" onclick="mostrarPagina('catalogo')">← Voltar para os livros</button>
+      <div id="detalhe-livro" class="caixa"></div>
+      <div class="caixa">
+        <h3>Avaliações</h3>
+        <div id="lista-avaliacoes"></div>
+        <form onsubmit="enviarAvaliacao(event)" style="margin-top: 16px;">
+          <label for="nota">Sua nota</label>
+          <select id="nota">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+          <label for="texto-avaliacao">Comentário</label>
+          <textarea id="texto-avaliacao" rows="3" required placeholder="O que achou da leitura?"></textarea>
+          <button class="botao" type="submit">Publicar avaliação</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso"></div>
+  <script src="../js/api.js"></script>
+  <script src="../js/geral.js"></script>
+  <script src="../js/detalhes.js"></script>
+  <script src="../js/catalogo.js"></script>
+    
+</body>
+</html>
